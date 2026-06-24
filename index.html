@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Princy's Nail Art</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --plum:#5b2a4e;
+    --rose:#c45c84;
+    --blush:#f7e3ec;
+    --cream:#fff8f4;
+    --gold:#c9a25a;
+    --ink:#3a2230;
+    --shadow:0 18px 40px rgba(91,42,78,.16);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 80% -10%, #ffd9e6 0, transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, #ffe9d6 0, transparent 55%),
+      var(--cream);
+    min-height:100vh;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:20;
+    background:linear-gradient(100deg,var(--plum),var(--rose));
+    color:#fff;
+    box-shadow:0 8px 30px rgba(91,42,78,.35);
+  }
+  .bar{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; gap:16px;
+    padding:18px 24px;
+  }
+  .logo{
+    width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff,#ffd9e6 60%,#f6a9c6);
+    display:grid;place-items:center;font-size:24px;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);
+  }
+  header h1{
+    font-family:"Playfair Display",serif;
+    font-weight:700; letter-spacing:.3px;
+    margin:0; font-size:clamp(20px,3.2vw,30px);
+    text-shadow:0 2px 10px rgba(0,0,0,.18);
+  }
+  header .tag{
+    margin-left:auto; font-size:13px; opacity:.92;
+    display:flex; align-items:center; gap:6px;
+  }
+  @media(max-width:640px){ header .tag{display:none;} }
+
+  /* ---------- Hero / budget ---------- */
+  .hero{
+    max-width:1180px; margin:26px auto 6px; padding:0 24px;
+  }
+  .hero h2{
+    font-family:"Playfair Display",serif; font-weight:500;
+    font-size:clamp(22px,3.4vw,34px); margin:0 0 6px; color:var(--plum);
+  }
+  .hero p{ margin:0 0 20px; color:#7a5567; max-width:620px; }
+
+  .budget{
+    background:#fff; border:1px solid #f0d8e2; border-radius:20px;
+    box-shadow:var(--shadow); padding:20px 22px;
+    display:grid; grid-template-columns:1fr auto; gap:14px 28px;
+    align-items:center;
+  }
+  .budget .lab{ font-weight:600; color:var(--plum); }
+  .budget .amount{ font-family:"Playfair Display",serif; color:var(--rose); font-size:26px; }
+  .slidewrap{ grid-column:1 / -1; display:flex; align-items:center; gap:14px; }
+  input[type=range]{
+    -webkit-appearance:none; appearance:none; width:100%; height:8px;
+    border-radius:999px; outline:none;
+    background:linear-gradient(90deg,var(--rose),#e9a6c1);
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none; width:26px;height:26px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,#fff,var(--rose));
+    border:3px solid #fff; box-shadow:0 4px 12px rgba(196,92,132,.6); cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:26px;height:26px;border-radius:50%;
+    background:var(--rose); border:3px solid #fff;
+    box-shadow:0 4px 12px rgba(196,92,132,.6); cursor:pointer;
+  }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; grid-column:1/-1; }
+  .chip{
+    border:1px solid #e7c6d4; background:#fff; color:var(--plum);
+    padding:7px 14px; border-radius:999px; cursor:pointer; font:inherit; font-size:13px;
+    transition:.15s;
+  }
+  .chip:hover{ background:var(--blush); }
+  .chip.active{ background:var(--plum); color:#fff; border-color:var(--plum); }
+  .count{ grid-column:1/-1; color:#9a7384; font-size:14px; }
+
+  /* ---------- Gallery ---------- */
+  .grid{
+    max-width:1180px; margin:24px auto 120px; padding:0 24px;
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:24px;
+  }
+  .card{
+    background:#fff; border-radius:22px; overflow:hidden;
+    box-shadow:var(--shadow); border:1px solid #f3dde6;
+    display:flex; flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 26px 50px rgba(91,42,78,.22); }
+  .thumb{ aspect-ratio:5/4; background:linear-gradient(160deg,#fff,#fbeef4); display:block; }
+  .thumb svg{ width:100%; height:100%; }
+  .body{ padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .name{ font-family:"Playfair Display",serif; font-weight:600; font-size:19px; color:var(--plum); }
+  .desc{ font-size:13px; color:#8a6577; line-height:1.45; flex:1; }
+  .row{ display:flex; align-items:center; justify-content:space-between; margin-top:8px; }
+  .price{ font-family:"Playfair Display",serif; font-size:22px; color:var(--ink); }
+  .price b{ color:var(--rose); }
+  .pick{
+    border:none; cursor:pointer; font:inherit; font-weight:600; font-size:14px;
+    color:#fff; background:linear-gradient(100deg,var(--plum),var(--rose));
+    padding:9px 16px; border-radius:999px; box-shadow:0 6px 16px rgba(196,92,132,.4);
+    transition:.15s;
+  }
+  .pick:hover{ filter:brightness(1.07); }
+  .card.selected{ outline:3px solid var(--rose); }
+  .card.selected .pick{ background:#2f7d4f; box-shadow:0 6px 16px rgba(47,125,79,.4); }
+  .badge{
+    display:inline-block; font-size:11px; font-weight:600; letter-spacing:.4px;
+    text-transform:uppercase; color:var(--gold);
+    background:#fbf3df; border:1px solid #efdfb6; border-radius:999px;
+    padding:3px 9px; width:max-content;
+  }
+
+  .empty{ grid-column:1/-1; text-align:center; color:#9a7384; padding:50px 0; }
+
+  /* ---------- Selection footer ---------- */
+  .tray{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    background:rgba(255,255,255,.96); backdrop-filter:blur(8px);
+    border-top:1px solid #f0d8e2; box-shadow:0 -10px 30px rgba(91,42,78,.12);
+    transform:translateY(110%); transition:transform .25s ease;
+  }
+  .tray.show{ transform:translateY(0); }
+  .tray .inner{
+    max-width:1180px; margin:0 auto; padding:14px 24px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  }
+  .tray .sum{ font-size:14px; color:var(--plum); }
+  .tray .total{ font-family:"Playfair Display",serif; font-size:24px; color:var(--rose); }
+  .tray .book{
+    margin-left:auto; background:linear-gradient(100deg,var(--plum),var(--rose));
+    color:#fff; border:none; border-radius:999px; padding:11px 24px; cursor:pointer;
+    font:inherit; font-weight:600; box-shadow:0 8px 20px rgba(196,92,132,.4);
+  }
+  .tray .clear{ background:none; border:none; color:#9a7384; cursor:pointer; font:inherit; text-decoration:underline; }
+
+  footer.foot{ text-align:center; color:#b08ea0; font-size:13px; padding:0 0 24px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="logo">💅</div>
+      <h1>Welcome to the Princy's Nail Art</h1>
+      <div class="tag">✨ Handcrafted designs &nbsp;•&nbsp; Premium polish</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>Find the perfect set for your budget</h2>
+    <p>Browse our signature nail-art designs below. Slide to set your budget and
+       we'll show you everything you can treat yourself to — then tap to pick your favourites.</p>
+
+    <div class="budget">
+      <div class="lab">Your budget</div>
+      <div class="amount" id="amount">₹1500</div>
+      <div class="slidewrap">
+        <span style="color:#b08ea0;font-size:13px;">₹300</span>
+        <input type="range" id="budget" min="300" max="1500" step="50" value="1500" />
+        <span style="color:#b08ea0;font-size:13px;">₹1500</span>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-max="500">Under ₹500</button>
+        <button class="chip" data-max="800">Under ₹800</button>
+        <button class="chip" data-max="1100">Under ₹1100</button>
+        <button class="chip active" data-max="1500">Show all</button>
+      </div>
+      <div class="count" id="count"></div>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <div class="tray" id="tray">
+    <div class="inner">
+      <div class="sum"><span id="trayCount">0</span> design(s) selected</div>
+      <div class="total" id="trayTotal">₹0</div>
+      <button class="clear" id="clear">clear</button>
+      <button class="book" id="book">Book my appointment 💖</button>
+    </div>
+  </div>
+
+  <footer class="foot">Princy's Nail Art • Made with 💕 — prices are indicative</footer>
+
+<script>
+/* ---------- The nail-art catalogue ---------- */
+const DESIGNS = [
+  {id:'french',  name:'Classic French',  price:399, badge:'Bestseller', pattern:'french',
+   c1:'#ffe9ef', c2:'#ffd6e3', tip:'#ffffff',
+   desc:'Timeless milky base with a crisp white tip. Elegant for any occasion.'},
+  {id:'redglam', name:'Glossy Red Glam',  price:449, badge:'', pattern:'solid',
+   c1:'#ff5d73', c2:'#c81d3c', tip:'#ffffff',
+   desc:'Bold high-shine crimson that makes a statement. Pure confidence.'},
+  {id:'mauve',   name:'Matte Mauve',      price:549, badge:'', pattern:'matte',
+   c1:'#c8a3b6', c2:'#9c7187', tip:'#efe2ea',
+   desc:'Soft velvety mauve in a sophisticated matte finish.'},
+  {id:'ombre',   name:'Blush Ombré',      price:599, badge:'', pattern:'ombre',
+   c1:'#ffffff', c2:'#ff9dc0', tip:'#ffffff',
+   desc:'Dreamy pink-to-white gradient blended by hand.'},
+  {id:'dots',    name:'Polka Pearl',      price:649, badge:'', pattern:'dots',
+   c1:'#ffd9e6', c2:'#f4a7c6', tip:'#ffffff',
+   desc:'Playful pearl dots scattered on a rosy base.'},
+  {id:'glitter', name:'Glitter Sparkle',  price:699, badge:'', pattern:'glitter',
+   c1:'#f6c9dd', c2:'#d96fa3', tip:'#ffd86b',
+   desc:'Shimmering glitter overlay that catches every light.'},
+  {id:'rainbow', name:'Pastel Rainbow',   price:799, badge:'New', pattern:'rainbow',
+   c1:'#ffd3d3', c2:'#cde3ff', tip:'#ffffff',
+   desc:'Each nail a different pastel — soft, cheerful and unique.'},
+  {id:'floral',  name:'Floral Garden',    price:899, badge:'', pattern:'floral',
+   c1:'#fff4f8', c2:'#ffe0ec', tip:'#ff9ec3',
+   desc:'Delicate hand-painted blossoms on a creamy canvas.'},
+  {id:'marble',  name:'Golden Marble',    price:1099, badge:'Premium', pattern:'marble',
+   c1:'#f6efe6', c2:'#e7d8c4', tip:'#c9a25a',
+   desc:'Luxe marble veined with real gold-tone swirls.'},
+  {id:'bling',   name:'Crystal Bling Luxe',price:1499, badge:'Luxury', pattern:'bling',
+   c1:'#efe2ff', c2:'#c9a9f0', tip:'#ffffff',
+   desc:'Encrusted crystal accents for ultimate red-carpet glamour.'},
+];
+// fix two stray color typos defensively
+DESIGNS.forEach(d=>{ if(!/^#/.test(d.c2)) d.c2='#cde3ff'; });
+
+/* ---------- Draw a set of 3 almond nails as SVG ---------- */
+const NAIL = "M0,0 C -14,-2 -16,-22 -14,-42 C -12,-60 -6,-70 0,-74 C 6,-70 12,-60 14,-42 C 16,-22 14,-2 0,0 Z";
+
+function decoration(d, uid){
+  const clip = `url(#clip-${uid})`;
+  switch(d.pattern){
+    case 'french':
+      return `<path d="M-15,-58 Q0,-80 15,-58 L16,-74 L-16,-74 Z" fill="${d.tip}" clip-path="${clip}"/>`;
+    case 'ombre':
+      return `<rect x="-18" y="-74" width="36" height="74" fill="url(#omb-${uid})" clip-path="${clip}"/>`;
+    case 'matte':
+      return `<rect x="-18" y="-74" width="36" height="74" fill="#000" opacity="0.05" clip-path="${clip}"/>`;
+    case 'dots':{
+      let dts=''; const pts=[[-6,-20],[5,-30],[-4,-42],[6,-52],[-7,-60],[3,-12]];
+      pts.forEach(p=>dts+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="#fff"/>`);
+      return `<g clip-path="${clip}">${dts}</g>`;
+    }
+    case 'glitter':{
+      let g=''; for(let i=0;i<26;i++){const x=(Math.random()*30-15).toFixed(1);const y=(-Math.random()*70-2).toFixed(1);const r=(Math.random()*1.6+0.6).toFixed(1);g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${(0.4+Math.random()*0.6).toFixed(2)}"/>`;}
+      return `<g clip-path="${clip}">${g}</g>`;
+    }
+    case 'floral':{
+      const flower=(cx,cy,s)=>{let f='';for(let k=0;k<5;k++){const a=k*72*Math.PI/180;f+=`<circle cx="${(cx+Math.cos(a)*s).toFixed(1)}" cy="${(cy+Math.sin(a)*s).toFixed(1)}" r="${s*0.7}" fill="${d.tip}"/>`;}return f+`<circle cx="${cx}" cy="${cy}" r="${s*0.6}" fill="#ffd86b"/>`;};
+      return `<g clip-path="${clip}">${flower(-4,-30,3.4)}${flower(5,-52,3)}</g>`;
+    }
+    case 'marble':
+      return `<g clip-path="${clip}" stroke="${d.tip}" stroke-width="1.6" fill="none" opacity=".85">
+        <path d="M-16,-20 Q-4,-34 -14,-50 Q-2,-62 8,-50"/>
+        <path d="M16,-30 Q4,-44 14,-58"/></g>`;
+    case 'rainbow':
+      return ``; // colour handled per-nail
+    case 'bling':{
+      let b=''; const gem=(x,y,s)=>`<path d="M${x},${y-s} L${x+s},${y} L${x},${y+s} L${x-s},${y} Z" fill="#fff" stroke="#d9c2ff" stroke-width=".5"/>`;
+      [[ -4,-18,3],[5,-28,2.4],[-3,-40,2.6],[4,-50,2],[-5,-58,1.8]].forEach(p=>b+=gem(p[0],p[1],p[2]));
+      return `<g clip-path="${clip}">${b}</g>`;
+    }
+    default: return '';
+  }
+}
+
+function nailSVG(d){
+  const rainbowCols=['#ffb3c1','#ffd6a5','#caffbf','#a0c4ff'];
+  let nails='';
+  const layout=[{x:62,y:118,s:0.92,r:-8},{x:120,y:124,s:1.05,r:0},{x:178,y:118,s:0.92,r:8}];
+  layout.forEach((L,i)=>{
+    const uid=`${d.id}-${i}`;
+    const base = d.pattern==='rainbow' ? rainbowCols[i%rainbowCols.length] : `url(#grad-${uid})`;
+    nails += `
+      <g transform="translate(${L.x},${L.y}) rotate(${L.r}) scale(${L.s})">
+        <ellipse cx="0" cy="4" rx="15" ry="7" fill="#f4d7c4"/>
+        <path d="${NAIL}" fill="${base}" stroke="#e9b9cd" stroke-width="1"/>
+        ${decoration(d,uid)}
+        <path d="M-9,-58 Q-3,-66 -1,-70" stroke="#fff" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/>
+      </g>`;
+  });
+  const defs = layout.map((L,i)=>{
+    const uid=`${d.id}-${i}`;
+    return `
+      <linearGradient id="grad-${uid}" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="${d.c1}"/><stop offset="1" stop-color="${d.c2}"/>
+      </linearGradient>
+      <linearGradient id="omb-${uid}" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="${d.c2}"/><stop offset="1" stop-color="#ffffff"/>
+      </linearGradient>
+      <clipPath id="clip-${uid}"><path d="${NAIL}"/></clipPath>`;
+  }).join('');
+  return `<svg viewBox="0 0 240 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${d.name} nail design">
+      <defs>${defs}</defs>
+      ${nails}
+    </svg>`;
+}
+
+/* ---------- Render & interactivity ---------- */
+const grid=document.getElementById('grid');
+const slider=document.getElementById('budget');
+const amount=document.getElementById('amount');
+const countEl=document.getElementById('count');
+const chips=[...document.querySelectorAll('.chip')];
+const selected=new Set();
+
+function render(){
+  const budget=+slider.value;
+  amount.textContent='₹'+budget;
+  const list=DESIGNS.filter(d=>d.price<=budget).sort((a,b)=>a.price-b.price);
+  countEl.textContent=`Showing ${list.length} of ${DESIGNS.length} designs within ₹${budget}.`;
+  grid.innerHTML = list.length ? list.map(d=>cardHTML(d)).join('')
+    : `<div class="empty">No designs under ₹${budget}. Try raising your budget a little 💗</div>`;
+  // sync chip highlight
+  chips.forEach(c=>c.classList.toggle('active', +c.dataset.max===budget));
+  bindCards();
+}
+
+function cardHTML(d){
+  const sel=selected.has(d.id);
+  return `<article class="card ${sel?'selected':''}" data-id="${d.id}">
+    <div class="thumb">${nailSVG(d)}</div>
+    <div class="body">
+      ${d.badge?`<span class="badge">${d.badge}</span>`:''}
+      <div class="name">${d.name}</div>
+      <div class="desc">${d.desc}</div>
+      <div class="row">
+        <div class="price"><b>₹${d.price}</b></div>
+        <button class="pick">${sel?'✓ Selected':'Select'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function bindCards(){
+  grid.querySelectorAll('.card').forEach(card=>{
+    card.querySelector('.pick').addEventListener('click',()=>{
+      const id=card.dataset.id;
+      selected.has(id)?selected.delete(id):selected.add(id);
+      render(); updateTray();
+    });
+  });
+}
+
+function updateTray(){
+  const tray=document.getElementById('tray');
+  const items=DESIGNS.filter(d=>selected.has(d.id));
+  const total=items.reduce((s,d)=>s+d.price,0);
+  document.getElementById('trayCount').textContent=items.length;
+  document.getElementById('trayTotal').textContent='₹'+total;
+  tray.classList.toggle('show', items.length>0);
+}
+
+slider.addEventListener('input',render);
+chips.forEach(c=>c.addEventListener('click',()=>{ slider.value=c.dataset.max; render(); }));
+document.getElementById('clear').addEventListener('click',()=>{ selected.clear(); render(); updateTray(); });
+document.getElementById('book').addEventListener('click',()=>{
+  const items=DESIGNS.filter(d=>selected.has(d.id));
+  const total=items.reduce((s,d)=>s+d.price,0);
+  alert(`💅 Thank you!\n\nYou selected:\n- ${items.map(d=>d.name+' (₹'+d.price+')').join('\n- ')}\n\nTotal: ₹${total}\n\nPrincy will see you soon! 💖`);
+});
+
+render();
+</script>
+</body>
+</html>
