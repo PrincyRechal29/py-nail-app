@@ -1,114 +1,43 @@
-# 💅 Princy's Nail Art (py-nail-app)
+# python-stdlib-webapp 💅
 
-A modern, beautifully designed web app for a women's nail-art salon. Visitors
-browse signature nail designs, see the **price** of each, set their **budget**
-with a live slider, and pick the sets they can afford — then "book" their
-favourites.
+> A standard-library-only Python web app with a hand-crafted SVG UI — no frameworks, no `pip install`, no image files.
 
-Built with **only the Python standard library** (no `pip install` needed) and a
-single hand-crafted HTML page. The nail designs are drawn as crisp SVG, so they
-look sharp at any size and need no image files.
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/dependencies-none-brightgreen"/>
+  <img src="https://img.shields.io/badge/license-MIT-green"/>
+</p>
+
+---
+
+## Overview
+
+A fully working web app (a nail-art salon storefront with a live budget filter) served entirely by the Python **standard library**. The UI — including all artwork — is inline SVG, so it stays crisp at any size with zero binary assets. A good demonstration of building something complete with the smallest possible dependency surface.
 
 ## Preview
 
-![Preview of Princy's Nail Art](preview.png)
+![Preview](preview.png)
 
 ## Features
 
-- **Header bar:** "Welcome to the Princy's Nail Art" with an elegant gradient.
-- **Beautiful nail designs:** 10 unique sets (French, Red Glam, Matte Mauve,
-  Blush Ombré, Polka Pearl, Glitter Sparkle, Pastel Rainbow, Floral Garden,
-  Golden Marble, Crystal Bling Luxe) drawn as SVG almond nails.
-- **Prices shown** on every design (in ₹).
-- **Budget selector:** drag the slider (or tap a chip like "Under ₹500") and the
-  gallery instantly shows only designs within your budget, sorted by price.
-- **Pick & total:** select designs and a bottom tray shows how many you picked
-  and the running total, with a "Book my appointment" button.
-- **Modern UI:** soft blush/plum palette, Playfair Display + Poppins fonts,
-  rounded cards, hover lift, responsive grid (works on phone and laptop).
+- 10 SVG designs with prices and a live **budget slider** that filters and sorts instantly.
+- Selection tray with running total and a "book appointment" action.
+- Responsive layout, custom typography, no external libraries.
 
-## Files
+## Quickstart
 
-| File          | Purpose                                                       |
-| ------------- | ------------------------------------------------------------- |
-| `app.py`      | Tiny HTTP server (Python standard library only).              |
-| `index.html`  | The whole app — UI, SVG nail designs, budget filter, JS.      |
-| `preview.png` | Screenshot of how the app looks in a browser.                 |
+```bash
+python app.py            # http://127.0.0.1:8000  (PORT=9000 to change)
+```
 
-## Requirements
+The server prints a clear startup banner and a live confirmation each time the page loads, so you can tell at a glance that it's serving correctly.
 
-- Python 3 (tested with **Python 3.12.10** on **Windows 11**).
-- Any modern web browser (Edge, Chrome, Firefox, …).
+## What this demonstrates
 
----
+- **Dependency minimalism** — a real app with only `http.server` and friends.
+- **Self-contained assets** — inline SVG instead of binary image files.
+- **Operator-friendly output** — explicit, readable startup/health logging.
 
-## How to run it on your laptop
+## License
 
-1. Open **PowerShell** (or a terminal).
-2. Go to the project folder:
-   ```powershell
-   cd D:\repos\py-nail-app
-   ```
-3. Start the app:
-   ```powershell
-   python app.py
-   ```
-   You will see:
-   ```
-   Starting py-nail-app (Princy's Nail Art) ...
-   ========================================================
-    OK  py-nail-app IS RUNNING — the app is working!
-        Open this in your browser:  http://127.0.0.1:8000
-        Press Ctrl+C to stop.
-   ========================================================
-   ```
-4. Open your browser and go to **http://127.0.0.1:8000**.
-5. To stop the app, return to the terminal and press **Ctrl+C**.
-
-> Use a different port if 8000 is busy:
-> `$env:PORT = "9000"; python app.py` → then open http://127.0.0.1:9000
-
-### How to read the terminal output
-
-| What you see                          | What it means                          |
-| ------------------------------------- | -------------------------------------- |
-| `OK  py-nail-app IS RUNNING`          | The app started fine.                  |
-| `[OK 200] App responded successfully` | The page loaded — it is fully working. |
-| `X  COULD NOT START THE APP`          | It failed; the message tells you why and how to fix it (usually the port is busy). |
-
----
-
-## ✅ Tested on my local laptop — and it works
-
-These exact steps were run and verified on this machine
-(**Windows 11, Python 3.12.10**) on **2026-06-24**:
-
-1. **Confirmed Python is installed**
-   ```powershell
-   python --version
-   ```
-   Result: `Python 3.12.10` ✔
-
-2. **Started the app**
-   ```powershell
-   cd D:\repos\py-nail-app
-   python app.py
-   ```
-   Result: the server printed `OK  py-nail-app IS RUNNING — the app is working!` ✔
-
-3. **Opened the app in a browser** at `http://127.0.0.1:8000`
-   - HTTP response status: **200 OK** ✔
-   - The header shows **"Welcome to the Princy's Nail Art"** ✔
-   - The budget slider is present and the designs show **prices** ✔
-   - The nail-art designs render correctly ✔
-
-4. **Captured a real screenshot** of the rendered page (saved as `preview.png`)
-   and confirmed the salon UI, the nail designs, the prices and the budget
-   slider all display beautifully. ✔
-
-5. **Checked the budget feature:** moving the slider / tapping a budget chip
-   filters the gallery to only the designs within that budget, and selecting
-   designs updates the total in the bottom tray. ✔
-
-Everything worked — the app runs locally and shows the nail-art catalogue with
-prices and a working budget selector. 💖
+MIT
